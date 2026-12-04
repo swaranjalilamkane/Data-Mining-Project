@@ -29,7 +29,7 @@ Run it from the `Data-Mining-Project` folder (after `eda/build_features.py` has 
 
 **good days → one row per student → KDE → log and standardise → k-means**
 
-My question: **do students fall into different types of phone users?** Every step below serves that
+My question: do students fall into different types of phone users? Every step below serves that
 question.
 
 ---
@@ -93,7 +93,7 @@ How many hours the phone recorded, over all 3,234 student-days:
   few days, which matters with only 49 students.
 
 ### Result
-3,234 − 741 (under 18 hours) − 33 (too few snapshots) = **2,460 good days**. Every student keeps at least
+3,234 − 741 (under 18 hours) − 33 (too few snapshots) = 2,460 good days. Every student keeps at least
 17 (u39 has the fewest), the median student has 54 of 66, so nobody is dropped.
 
 ---
@@ -101,7 +101,7 @@ How many hours the phone recorded, over all 3,234 student-days:
 ## Step 2: One row per student
 
 ### The idea
-I'm grouping **students**, so each student needs exactly one row of numbers that describes their habits.
+I'm grouping students, so each student needs exactly one row of numbers that describes their habits.
 Their 17–66 good days are summarised into 7 phone-use features. This is called feature engineering.
 
 ### Where the features come from
@@ -164,7 +164,7 @@ u39 has 0 switches a day and uses it on 6% of nights (very light).
 3. **Two night features, because they measure different things.** `nights_with_use` is how *regularly*
    (on how many nights). `night_frac` is how *much* of their use happens at night.
 4. **Shares for time of day, not counts.** Counts would mostly repeat "how much" (a heavy user has more of
-   everything). Shares keep **when** separate from **how much**.
+   everything). Shares keep when separate from how much.
 5. **Afternoon left out.** The 4 shares add up to 1, so afternoon = 1 − the other three. It adds nothing.
 6. **`social_frac` divided by snapshots, not days**, so it adjusts for how much app data each student has.
 7. **Movement, conversation and audio kept aside** (the `context` table). They describe the student's
@@ -199,18 +199,18 @@ matches a research question. With only 49 students, a few clear features work be
 ## Step 3: KDE (look at the shape of the data first)
 
 ### The idea
-A **density curve** shows where values are concentrated: high where many days or students have that
+A density curve shows where values are concentrated: high where many days or students have that
 value. The area under the curve is 1.
 
-A **histogram** counts values in bars, but its shape changes depending on how wide the bars are and
-where they start. **KDE (kernel density estimation)** instead:
+A histogram counts values in bars, but its shape changes depending on how wide the bars are and
+where they start. KDE (kernel density estimation) instead:
 
 1. puts a small bell curve (a "kernel") on top of every data point
 2. adds them all up and divides by the number of points
 
 $$\hat f(x) = \frac{1}{n\,h}\sum_{i=1}^{n} K\!\left(\frac{x - x_i}{h}\right)$$
 
-$K$ is the bell shape (Gaussian), $x_i$ are the data points, and $h$ is the **bandwidth**: how wide each
+$K$ is the bell shape (Gaussian), $x_i$ are the data points, and $h$ is the bandwidth: how wide each
 bell is.
 
 | Bandwidth | Result |
@@ -334,7 +334,7 @@ known boundary problem of KDE: the bells near the edges hang over.
 ## Step 4: Log and standardise
 
 ### The idea
-k-means groups students by **how close they are** across all 7 numbers. That only works if every feature
+k-means groups students by how close they are across all 7 numbers. That only works if every feature
 is on a fair scale.
 
 **Problem 1, different number sizes:**
@@ -400,7 +400,7 @@ Why k-means out of the clustering methods:
 
 | Method | What it gives | For my data |
 |---|---|---|
-| **k-means** | each student in one group, each group with a centre | the centre is a typical student I can describe; simple, fast, planned in my proposal |
+| k-means | each student in one group, each group with a centre | the centre is a typical student I can describe; simple, fast, planned in my proposal |
 | GMM | soft groups (a probability of belonging to each) | harder to describe; a good check later |
 | Hierarchical | a tree of groups | good for small data; a good check later |
 | DBSCAN | dense clumps, the rest labelled noise | 49 students is too few to find dense areas reliably |
@@ -416,7 +416,7 @@ Picture the 49 students as dots, placed by their 7 numbers, and k flags among th
 The final centres describe a typical student in each group. k-means tries to make the total "walking
 distance" from students to their centre as small as possible.
 
-**Weakness:** the random start can change the result. **Fix:** I run it 50 times from different starts
+**Weakness:** the random start can change the result. Fix: I run it 50 times from different starts
 (`n_init=50`) and keep the best. `random_state=SEED` makes the answer the same every run.
 
 ### Choosing k (how many groups)
@@ -454,13 +454,13 @@ $$\text{inertia} = \sum_{\text{all students}} (\text{distance to own group's cen
 | inertia | 245 | 189 | 155 | 134 | 112 |
 | drop from previous | – | 56 | 34 | 21 | 22 |
 
-It falls steadily with **no clear bend**, so the elbow can't choose k for my data.
+It falls steadily with no clear bend, so the elbow can't choose k for my data.
 
 #### Score 2: silhouette
 
 For each student:
-- **a** = average distance to the other students in **their own group** (smaller is better)
-- **b** = average distance to the students in the **nearest other group** (bigger is better)
+- **a** = average distance to the other students in their own group (smaller is better)
+- **b** = average distance to the students in the nearest other group (bigger is better)
 
 $$s = \frac{b - a}{\max(a, b)}$$
 
@@ -471,12 +471,12 @@ $$s = \frac{b - a}{\max(a, b)}$$
 | below 0 | closer to another group: probably in the wrong group |
 
 The average over all 49 students gives one score per k. It's better than inertia because it also checks
-that groups are **separate from each other**, not just tight, and it doesn't automatically improve with
+that groups are separate from each other, not just tight, and it doesn't automatically improve with
 more groups, so you can simply pick the highest.
 
 | k | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|
-| silhouette | 0.255 | **0.267** | 0.254 | 0.244 | 0.255 |
+| silhouette | 0.255 | 0.267 | 0.254 | 0.244 | 0.255 |
 
 **Decision: k = 3.** It's the highest, but all values are close (0.24–0.27). 0.27 is low to moderate;
 above about 0.5 would mean clearly separate groups. So the groups exist, but they overlap.
@@ -538,7 +538,7 @@ Read across each row for the number that stands out:
 - **Group 1, light irregular (11 students):** the lightest use, short locks (6 h), the least morning use,
   with more of their little use in the evening. And less data.
 
-**Key insight:** groups 1 and 2 use the phone about equally little. What separates them is **when** and
+**Key insight:** groups 1 and 2 use the phone about equally little. What separates them is when and
 **how regularly**. k-means found this because it looks at all 7 features together.
 
 ### Reading the charts

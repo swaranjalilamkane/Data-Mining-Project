@@ -19,6 +19,11 @@ analysis/
   figures/             KDE, choosing k, cluster and profile plots
   CHECKPOINT5_SUMMARY.md  checkpoint 5 write-up
   README.md            full step-by-step guide with questions and answers
+checkpoint6/
+  methods.py           PCA -> k-means, compared with GMM / hierarchical / k-medoids
+  output.txt           saved output of methods.py
+  figures/             PCA and method comparison plots
+  README.md            full step-by-step guide
 ```
 
 ## Setup
@@ -45,4 +50,5 @@ python3 -m venv .venv
 .venv/bin/python eda/build_features.py   # ~20 s, ~1.4 GB RAM
 .venv/bin/python eda/explore.py
 .venv/bin/python analysis/student_profiles.py   # a few seconds
+.venv/bin/python checkpoint6/methods.py          # a few seconds
 ```

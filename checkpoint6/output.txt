@@ -1,0 +1,29 @@
+== skew before: {'switches_per_day': 1.31, 'nights_with_use': 0.5, 'night_frac': -0.14, 'morning_frac': -0.1, 'evening_frac': 2.68, 'social_frac': 3.04, 'long_lock_h': -0.28}
+   skew after:  {'switches_per_day': 0.08, 'nights_with_use': 0.5, 'night_frac': -0.14, 'morning_frac': -0.1, 'evening_frac': 2.68, 'social_frac': 1.46, 'long_lock_h': -0.28}
+== PCA explained variance [0.409 0.296 0.117 0.083 0.047 0.04  0.008] | cumulative [0.409 0.705 0.822 0.905 0.952 0.992 1.   ]
+   keep 3 PCs (82.2% of variance); eigenvalues [2.92 2.12 0.84 0.59 0.34 0.28 0.06]; Kaiser rule (eigenvalue > 1) would keep 2
+                   PC1   PC2   PC3
+switches_per_day  0.55  0.03 -0.05
+nights_with_use   0.56 -0.14  0.09
+night_frac        0.23 -0.47  0.56
+morning_frac      0.11  0.60 -0.20
+evening_frac     -0.26 -0.44 -0.19
+social_frac       0.50  0.01 -0.31
+long_lock_h      -0.03  0.46  0.70
+
+== k-means on 3 PCs: silhouette by k {2: 0.338, 3: 0.359, 4: 0.341, 5: 0.342, 6: 0.326} -> k = 3, sizes [11, 18, 20]
+   agreement with Checkpoint 5 groups: ARI 0.80; students that changed group: ['u00', 'u12', 'u54']
+
+== other methods vs k-means (ARI: 1 = identical groups, 0 = chance), k = 3
+               agreement with k-means (ARI) same group as k-means
+k-medoids                             0.93                   98%
+hierarchical                          0.85                   94%
+GMM                                   0.59                   84%
+   heavy late-night students (k-means: 20) kept together by each method: {'GMM': 20, 'hierarchical': 20, 'k-medoids': 20}
+   students all 4 methods put in the same group: 38 of 49
+
+== hierarchical clustering: group sizes with each linkage (k = 3)
+   ward      20 / 17 / 12
+   single    47 / 1 / 1   (on their own: u31, u39)
+   complete  2 / 13 / 34   (on their own: u25, u39)
+   average   16 / 32 / 1   (on their own: u39)
