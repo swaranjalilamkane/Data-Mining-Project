@@ -74,7 +74,7 @@ print("   keep %d PCs (%.1f%% of variance); eigenvalues %s; Kaiser rule (eigenva
          (pca.explained_variance_ > 1).sum()))
 print(loadings.round(2).to_string())
 
-fig, axes = plt.subplots(1, 2, figsize=(11, 3.9), gridspec_kw={"width_ratios": [1, 1.5]})
+fig, axes = plt.subplots(1, 2, figsize=(11, 4.6), gridspec_kw={"width_ratios": [1, 1.5]})
 axes[0].bar(range(1, len(evr) + 1), evr * 100, color=BLUE, width=.7)
 axes[0].plot(range(1, len(evr) + 1), np.cumsum(evr) * 100, color=INK2, marker="o", ms=4, lw=1.5)
 axes[0].axvline(n_keep + .5, color=INK2, ls="--", lw=1)
@@ -83,13 +83,15 @@ axes[0].text(n_keep + .4, 50, "kept | dropped", ha="center", fontsize=8, color=I
 axes[0].set_xlabel("principal component")
 axes[0].set_ylabel("% of variance explained")
 axes[0].set_title("Scree plot (line = running total)")
-lo = loadings.iloc[:, :2]
-y = np.arange(len(lo))
-axes[1].barh(y + .2, lo.PC1, height=.38, color=BLUE, label=f"PC1 ({evr[0]:.0%})")
-axes[1].barh(y - .2, lo.PC2, height=.38, color=ORANGE, label=f"PC2 ({evr[1]:.0%})")
-axes[1].set_yticks(y, lo.index, fontsize=8)
+# one bar per kept component, top to bottom PC1, PC2, PC3 within each feature
+y = np.arange(len(loadings))
+h = .8 / n_keep
+for i, col in enumerate(loadings.columns):
+    axes[1].barh(y + .4 - h * (i + .5), loadings[col], height=h * .95, color=CLUSTER_COLORS[i],
+                 label=f"{col} ({evr[i]:.0%})")
+axes[1].set_yticks(y, loadings.index, fontsize=8)
 axes[1].axvline(0, color=INK2, lw=.8)
-axes[1].set_title("What PC1 and PC2 are made of (loadings)")
+axes[1].set_title("What each kept component is made of (loadings)")
 axes[1].legend(frameon=False, fontsize=8)
 save(fig, "01_pca")
 

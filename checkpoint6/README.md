@@ -14,7 +14,7 @@ The short write-up is [CHECKPOINT6_SUMMARY.md](CHECKPOINT6_SUMMARY.md).
 |---|---|
 | `methods.py` | the whole Checkpoint 6 analysis |
 | `output.txt` | everything the script prints |
-| `figures/01_pca.png` | how much each PCA component explains, and what PC1 and PC2 are made of |
+| `figures/01_pca.png` | how much each PCA component explains, and what PC1, PC2 and PC3 are made of |
 | `figures/02_methods.png` | the same students grouped by the 4 methods |
 
 Run it from the `Data-Mining-Project` folder, after `eda/build_features.py` and
@@ -90,8 +90,9 @@ still the best). Only 3 students (u00, u12, u54) moved, from the regular sleeper
 ### How to read the chart
 - **Left, scree plot:** the bars are how much each component explains, and the line is the running
   total. The dashed line separates the 3 kept components from the dropped ones.
-- **Right, loadings:** what PC1 (blue) and PC2 (orange) are made of. A bar to the right pushes a
-  student up that component, a bar to the left pushes them down.
+- **Right, loadings:** what each of the 3 kept components is made of: PC1 (blue), PC2 (orange) and PC3
+  (green). A bar to the right pushes a student up that component, a bar to the left pushes them down,
+  and a bar near 0 means the feature hardly matters for it.
 
 ---
 
