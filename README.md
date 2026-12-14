@@ -65,6 +65,7 @@ one before.
 .venv/bin/python analysis/student_profiles.py
 .venv/bin/python checkpoint6/methods.py
 .venv/bin/python final/wellbeing.py
+.venv/bin/python final/association_rules.py
 ```
 
 | Step | Script | What it does | Time |
@@ -74,6 +75,7 @@ one before.
 | 3 | `analysis/student_profiles.py` | keeps good days, builds 7 features per student, KDE, first k-means | a few seconds |
 | 4 | `checkpoint6/methods.py` | PCA, k-means on the PCA scores, comparison with k-medoids, hierarchical clustering and GMM | a few seconds |
 | 5 | `final/wellbeing.py` | compares the groups on depression, stress, loneliness and GPA | a few seconds |
+| 6 | `final/association_rules.py` | association rules between the groups and yes/no wellbeing items (support, confidence, lift) | under a second |
 
 Every script prints its results to the terminal and saves its figures in its own `figures/` folder. The
 saved output of each run is in that folder's `output.txt` (`eda/explore_output.txt` for step 2), so
@@ -103,6 +105,8 @@ checkpoint6/           Checkpoint 6: PCA and comparing clustering methods
   CHECKPOINT6_SUMMARY.md
 final/                 Final report
   wellbeing.py         groups vs depression, stress, loneliness and GPA
+  association_rules.py rules like {Heavy late-night} -> {High stress}, with support, confidence and lift
+  association_rules_output.txt  saved output of association_rules.py
   output.txt, figures/ saved output and plots
   README.md            guide to the tests and results
   REPORT.md            the final report
@@ -117,3 +121,4 @@ requirements.txt       pinned Python packages
 | Dimensionality reduction (PCA) | merging overlapping features into 3 components |
 | Clustering (k-means, k-medoids, hierarchical with Ward linkage, GMM fitted with EM) | finding types of phone users and checking them |
 | Cluster evaluation (elbow, silhouette, adjusted Rand index) | choosing k and measuring agreement between methods |
+| Association rules (support, confidence, lift) | describing how the groups line up with stress, depression, loneliness and GPA |

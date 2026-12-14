@@ -1,0 +1,23 @@
+== cut-offs
+   High stress: PSS >= 18 (median)
+   Depressed:   PHQ-9 >= 10 (standard cut-off)
+   Lonely:      loneliness >= 40 (median)
+   Low GPA:     GPA < 3.49 (median)
+
+== rules {group} -> {wellbeing item}, highest lift first
+                                      rule  students answered  group size  both  support confidence share of everyone  lift
+           {Light, irregular} -> {Low GPA}                 30           5     4     0.13        80%               50%  1.60
+       {Heavy late-night} -> {High stress}                 39          15    11     0.28        73%               51%  1.43
+         {Heavy late-night} -> {Depressed}                 38          13     3     0.08        23%               18%  1.25
+  {Light, regular sleepers} -> {Depressed}                 38          18     4     0.11        22%               18%  1.21
+            {Heavy late-night} -> {Lonely}                 37          13     8     0.22        62%               54%  1.14
+    {Light, regular sleepers} -> {Low GPA}                 30          12     6     0.20        50%               50%  1.00
+     {Light, regular sleepers} -> {Lonely}                 37          17     9     0.24        53%               54%  0.98
+{Light, regular sleepers} -> {High stress}                 39          17     7     0.18        41%               51%  0.80
+            {Light, irregular} -> {Lonely}                 37           7     3     0.08        43%               54%  0.79
+           {Heavy late-night} -> {Low GPA}                 30          13     5     0.17        38%               50%  0.77
+       {Light, irregular} -> {High stress}                 39           7     2     0.05        29%               51%  0.56
+         {Light, irregular} -> {Depressed}                 38           7     0     0.00         0%               18%  0.00
+
+== how to read the top rule
+   {Light, irregular} -> {Low GPA}: 80% of that group have the item, vs 50% of everyone, so lift 1.6. It rests on 4 of 5 students.

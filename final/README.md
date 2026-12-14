@@ -10,12 +10,15 @@ depression, stress, loneliness and GPA?
 | `wellbeing.py` | the comparison |
 | `output.txt` | everything the script prints |
 | `figures/01_wellbeing.png` | end-of-term depression, stress, loneliness and GPA by group |
+| `association_rules.py` | the same question as association rules (support, confidence, lift) |
+| `association_rules_output.txt` | everything that script prints |
 
 Run it from the `Data-Mining-Project` folder, after `checkpoint6/methods.py` (which saves the groups to
 `checkpoint6/student_groups.csv`):
 
 ```bash
 .venv/bin/python final/wellbeing.py
+.venv/bin/python final/association_rules.py
 ```
 
 ## The data
@@ -77,3 +80,36 @@ correction (PC2 and depression), which is about what chance alone would give wit
 
 So the honest conclusion is: **a consistent hint, not a finding.** Phone-use type is not clearly linked
 to wellbeing or GPA in this sample.
+
+## The same question as association rules
+`association_rules.py` asks the question in a simpler way, using association rules (Module 1). Each
+student is a "basket" of items: their phone-use group, plus yes/no items made from the end-of-term
+surveys and GPA.
+
+| Item | Yes when |
+|---|---|
+| High stress | PSS at or above the class median (18) |
+| Depressed | PHQ-9 of 10 or more, the standard cut-off for moderate depression |
+| Lonely | loneliness at or above the class median (40) |
+| Low GPA | GPA below the class median (3.49) |
+
+For each rule {group} -> {item}: **support** is the share of students with both, **confidence** is the
+share of the group with the item, and **lift** is confidence divided by the share of everyone with the
+item (1 = no link, above 1 = more likely than average). Each rule is counted only over the students who
+answered that measure.
+
+| Rule | Confidence | Everyone | Lift | Students |
+|---|---|---|---|---|
+| {Light, irregular} -> {Low GPA} | 80% | 50% | 1.60 | 4 of 5 |
+| {Heavy late-night} -> {High stress} | 73% | 51% | 1.43 | 11 of 15 |
+| {Heavy late-night} -> {Depressed} | 23% | 18% | 1.25 | 3 of 13 |
+| {Light, regular sleepers} -> {Depressed} | 22% | 18% | 1.21 | 4 of 18 |
+| {Heavy late-night} -> {Lonely} | 62% | 54% | 1.14 | 8 of 13 |
+
+The full list is in `association_rules_output.txt`.
+
+**What it means:** heavy late-night users were 43% more likely than average to have high stress, which
+matches the tests above. The depression rules are weak, and both the heavy users and the regular sleepers
+come out about the same. The low-GPA rule for the light irregular group has the highest lift but rests on
+only 5 students. Rules describe patterns but don't say whether they could be chance, so the tests above
+are what show that none of these differences is statistically significant.
