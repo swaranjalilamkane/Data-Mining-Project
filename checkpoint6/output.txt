@@ -12,6 +12,7 @@ social_frac       0.50  0.01 -0.31
 long_lock_h      -0.03  0.46  0.70
 
 == k-means on 3 PCs: silhouette by k {2: 0.338, 3: 0.359, 4: 0.341, 5: 0.342, 6: 0.326} -> k = 3, sizes [11, 18, 20]
+   inertia by k {2: 175.0, 3: 119.1, 4: 90.0, 5: 72.2, 6: 61.8}
    agreement with Checkpoint 5 groups: ARI 0.80; students that changed group: ['u00', 'u12', 'u54']
 
 == other methods vs k-means (ARI: 1 = identical groups, 0 = chance), k = 3

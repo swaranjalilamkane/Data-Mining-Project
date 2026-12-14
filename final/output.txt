@@ -1,0 +1,30 @@
+== students with an answer per measure: {'phq9_pre': 46, 'phq9_post': 38, 'pss_pre': 44, 'pss_post': 39, 'loneliness_pre': 46, 'loneliness_post': 37, 'gpa': 30}
+
+== medians by group, and tests
+                           Light, irregular (median, n) Light, regular sleepers (median, n) Heavy late-night (median, n)  p 3 groups  p heavy vs rest  effect heavy vs rest  rho PC1  p PC1  rho PC2  p PC2
+measure                                                                                                                                                                                                   
+Depression, start of term                      5.0 (9)                            3.0 (18)                     5.0 (19)       0.339            0.226                 0.212    0.268  0.072   -0.318  0.032
+Depression, end of term                        6.0 (7)                            3.5 (18)                     7.0 (13)       0.412            0.194                 0.262    0.262  0.112   -0.209  0.207
+Stress, start of term                         14.5 (8)                           17.5 (18)                    19.5 (18)       0.376            0.165                 0.250    0.165  0.283   -0.190  0.217
+Stress, end of term                           16.0 (7)                           17.0 (17)                    21.0 (15)       0.209            0.080                 0.339    0.306  0.058   -0.192  0.242
+Loneliness, start of term                     35.0 (9)                           40.0 (18)                    44.0 (19)       0.204            0.331                 0.172    0.108  0.475    0.046  0.760
+Loneliness, end of term                       38.0 (7)                           40.0 (17)                    43.0 (13)       0.647            0.726                 0.074   -0.055  0.745   -0.007  0.968
+GPA                                            2.9 (5)                            3.6 (12)                     3.5 (13)       0.172            0.601                 0.118    0.164  0.388    0.201  0.286
+
+== p-values after Holm correction for all 28 tests
+                            p 3 groups (Holm)  p heavy vs rest (Holm)  p PC1 (Holm)  p PC2 (Holm)
+measure                                                                                         
+Depression, start of term                1.0                     1.0           1.0         0.883
+Depression, end of term                  1.0                     1.0           1.0         1.000
+Stress, start of term                    1.0                     1.0           1.0         1.000
+Stress, end of term                      1.0                     1.0           1.0         1.000
+Loneliness, start of term                1.0                     1.0           1.0         1.000
+Loneliness, end of term                  1.0                     1.0           1.0         1.000
+GPA                                      1.0                     1.0           1.0         1.000
+
+   tests with p < 0.05 before correction: 1 of 28; after Holm: 0
+
+== change from start to end of term (post - pre), median by group
+   Depression  {'Light, irregular': '+0.0 (n=7)', 'Light, regular sleepers': '+1.0 (n=18)', 'Heavy late-night': '+2.0 (n=13)'}   p (3 groups) 0.855
+   Stress      {'Light, irregular': '+1.0 (n=7)', 'Light, regular sleepers': '+2.0 (n=17)', 'Heavy late-night': '-1.0 (n=13)'}   p (3 groups) 0.612
+   Loneliness  {'Light, irregular': '+3.0 (n=7)', 'Light, regular sleepers': '-1.0 (n=17)', 'Heavy late-night': '-1.0 (n=13)'}   p (3 groups) 0.227

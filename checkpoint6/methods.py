@@ -97,8 +97,13 @@ save(fig, "01_pca")
 
 # ------------------------------------------------ k-means on the PCA scores
 K_RANGE = range(2, 7)
-sil_km = {k: silhouette_score(S, KMeans(k, n_init=50, random_state=SEED).fit_predict(S)) for k in K_RANGE}
+sil_km, inertia = {}, {}
+for k in K_RANGE:
+    fit = KMeans(k, n_init=50, random_state=SEED).fit(S)
+    sil_km[k] = silhouette_score(S, fit.labels_)
+    inertia[k] = fit.inertia_
 best_k = max(sil_km, key=sil_km.get)
+
 km = KMeans(best_k, n_init=50, random_state=SEED).fit_predict(S)
 # number the groups by switches per day, as in Checkpoint 5
 order = np.argsort([feats.switches_per_day.values[km == c].mean() for c in range(best_k)])
@@ -106,8 +111,25 @@ km = np.argsort(order)[km]
 cp5 = feats_all.cluster.values - 1
 print("\n== k-means on %d PCs: silhouette by k %s -> k = %d, sizes %s"
       % (n_keep, {k: round(float(v), 3) for k, v in sil_km.items()}, best_k, np.bincount(km).tolist()))
+print("   inertia by k", {k: round(float(v), 1) for k, v in inertia.items()})
 print("   agreement with Checkpoint 5 groups: ARI %.2f; students that changed group: %s"
       % (adjusted_rand_score(cp5, km), list(feats.index[cp5 != km])))
+
+
+fig, axes = plt.subplots(1, 2, figsize=(10, 3.6))
+axes[0].plot(list(K_RANGE), list(inertia.values()), color=INK2, marker="o", ms=7, lw=2)
+axes[0].set_ylabel("inertia (lower = tighter groups)")
+axes[0].set_title("Elbow")
+axes[1].plot(list(K_RANGE), list(sil_km.values()), color=BLUE, marker="o", ms=7, lw=2)
+axes[1].plot(best_k, sil_km[best_k], "o", ms=13, mfc="none", mec=ORANGE, mew=2)
+axes[1].set_ylim(0, .5)      # full scale, so small differences don't look big
+axes[1].set_ylabel("silhouette (higher = more separate)")
+axes[1].set_title("Silhouette: k = %d is highest" % best_k)
+for ax in axes:
+    ax.set_xticks(list(K_RANGE))
+    ax.set_xlabel("number of groups k")
+fig.suptitle("Choosing k for k-means on the %d PCA scores" % n_keep, x=.01, ha="left", fontsize=10, color=INK2)
+save(fig, "03_choosing_k")
 
 
 def kmedoids(D, k, n_init=50, seed=SEED, max_iter=100):
@@ -197,3 +219,8 @@ fig.suptitle("Each dot is one student; the dots stay in place, only the group co
              "Other methods' groups are named after the k-means group they overlap most.",
              x=.01, ha="left", fontsize=10, color=INK2)
 save(fig, "02_methods")
+
+# k-means groups and PC scores, for the wellbeing comparison in final/
+pd.DataFrame({"group": km + 1, "group_name": [gnames[c] for c in km],
+              **{f"PC{i + 1}": scores[:, i] for i in range(n_keep)}}, index=feats.index) \
+  .to_csv(os.path.join(HERE, "student_groups.csv"))

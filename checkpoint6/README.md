@@ -16,6 +16,7 @@ The short write-up is [CHECKPOINT6_SUMMARY.md](CHECKPOINT6_SUMMARY.md).
 | `output.txt` | everything the script prints |
 | `figures/01_pca.png` | how much each PCA component explains, and what PC1, PC2 and PC3 are made of |
 | `figures/02_methods.png` | the same students grouped by the 4 methods |
+| `figures/03_choosing_k.png` | elbow and silhouette for choosing the number of groups |
 
 Run it from the `Data-Mining-Project` folder, after `eda/build_features.py` and
 `analysis/student_profiles.py` have been run once:
@@ -87,13 +88,29 @@ still the best). Only 3 students (u00, u12, u54) moved, from the regular sleeper
 | 2. Light, regular sleepers | 18 | ~2 | 15% | ~14 h |
 | 3. Heavy late-night | 20 | ~12 | 68% | ~10 h |
 
-### How to read the chart
+### How to read the PCA chart
 - **Left, scree plot:** the bars are how much each component explains, and the line is the running
   total. The dashed line separates the 3 kept components from the dropped ones.
 - **Right, loadings:** what each of the 3 kept components is made of: PC1 (blue), PC2 (orange) and PC3
   (green). A bar to the right pushes a student up that component, a bar to the left pushes them down,
   and a bar near 0 means the feature hardly matters for it.
 
+
+### Choosing k (`figures/03_choosing_k.png`)
+k-means was run again for k = 2 to 6 on the 3 PCA scores, 50 starts each.
+
+| k | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|
+| inertia | 175 | 119 | 90 | 72 | 62 |
+| silhouette | 0.34 | **0.36** | 0.34 | 0.34 | 0.33 |
+
+- **Elbow (left):** inertia is the total squared distance from each student to their group's centre;
+  lower means tighter groups. It always falls with more groups. The biggest drop is from 2 to 3 groups
+  (56), then the drops get smaller (29, 18, 10), so there is a mild bend at k = 3.
+- **Silhouette (right):** for each student, how much closer they are to their own group than to the
+  next one; higher means more separate groups. k = 3 is highest (circled), but all values are close
+  (0.33–0.36), so the groups overlap. The y axis starts at 0 so small differences don't look big.
+- **Decision:** k = 3. Both charts point to it, and three groups are easy to describe.
 ---
 
 ## Step 2: Compare k-means with other clustering methods
