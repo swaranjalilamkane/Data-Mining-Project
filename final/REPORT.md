@@ -166,23 +166,32 @@ spread with no clear gaps except around a few extreme students.
 
 ### 3.5 Do the groups differ in wellbeing and grades?
 
-I compared the groups on depression, stress and loneliness (start and end of term) and GPA. Because the
-groups are small and the scores are skewed, I used rank-based tests: **Kruskal-Wallis** across the 3
-groups, **Mann-Whitney** for heavy users against everyone else, and **Spearman** correlations with PC1
-and PC2. With 28 tests in total, I applied a **Holm correction** for multiple testing.
+To compare the groups, I used association rules (Leskovec et al., 2014, Ch. 6). I treated each student
+as a "basket" of items: their phone-use group, plus yes/no items made from the end-of-term surveys and
+GPA. High stress and lonely meant a score at or above the class median (18 for stress, 40 for
+loneliness), depressed meant a PHQ-9 score of 10 or more (the standard cut-off), and low GPA meant a GPA
+below the median (3.49). Each rule was counted only over the students who answered that survey. For a
+rule {group} → {item}, confidence is the share of the group with the item, and lift is the confidence
+divided by the share of all students with the item. A lift of 1 means no link, and above 1 means more
+likely than average.
 
-| End of term (median) | Light, irregular | Light, regular sleepers | Heavy late-night | p (3 groups) |
+| Rule | Confidence | All students | Lift | Students |
 |---|---|---|---|---|
-| Depression (PHQ-9) | 6 | 3.5 | 7 | 0.41 |
-| Stress (PSS) | 16 | 17 | 21 | 0.21 |
-| Loneliness | 38 | 40 | 43 | 0.65 |
-| GPA | 2.9 (5 students) | 3.6 | 3.5 | 0.17 |
+| {Light, irregular} → {Low GPA} | 80% | 50% | 1.60 | 4 of 5 |
+| {Heavy late-night} → {High stress} | 73% | 51% | 1.43 | 11 of 15 |
+| {Heavy late-night} → {Depressed} | 23% | 18% | 1.25 | 3 of 13 |
+| {Light, regular sleepers} → {Depressed} | 22% | 18% | 1.21 | 4 of 18 |
+| {Heavy late-night} → {Lonely} | 62% | 54% | 1.14 | 8 of 13 |
 
-The heavy late-night group had the highest median stress, depression and loneliness, and the biggest
-gap was end-of-term stress (21 vs 16–17, a moderate effect of 0.34, p = 0.08). Heavier, later use (PC1)
-went with higher stress (ρ = 0.31, p = 0.06), and a morning routine (PC2) with lower depression at the
-start of term (ρ = −0.32, p = 0.03). But **none of the 28 tests stayed significant after the Holm
-correction**; one result below 0.05 is about what chance alone gives with 28 tests.
+The clearest rule was {Heavy late-night} → {High stress}: 73% of heavy users had high stress, against
+51% of all students, so they were 43% more likely than average (lift 1.43), and the rule rests on 11 of
+15 students. Heavy users were also slightly more likely to be lonely (lift 1.14). The depression rules
+were weak, and heavy users and regular sleepers came out about the same. The highest lift, 1.60 for
+light irregular users and low GPA, rests on only 5 students, so I don't read much into it. Association
+rules describe patterns but not whether they could be chance, so I also checked the same differences
+with rank-based tests (Kruskal-Wallis, Mann-Whitney and Spearman correlation, with a Holm correction for
+running 28 tests), and none were significant. Heavy late-night users lean toward more stress, but with
+groups this small it is a hint, not proof.
 
 ## 4. Discussion
 
@@ -267,4 +276,3 @@ here comes from the saved outputs there.
 
 ![Figure A6. The same students grouped by k-means, GMM, hierarchical clustering and k-medoids.](../checkpoint6/figures/02_methods.png)
 
-![Figure A7. End-of-term depression, stress, loneliness and GPA by group.](figures/01_wellbeing.png)
